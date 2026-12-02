@@ -40,6 +40,15 @@ object ColorManager {
 
     private var isNightMode = false
 
+    /**
+     * trime-9key: whether a color scheme has been loaded yet. The system can
+     * call into the IME (e.g. onCreateInlineSuggestionsRequest during
+     * doStartInput) before the theme is applied -- on a fresh install that
+     * reached `getColor` on an uninitialized lateinit and took the whole
+     * keyboard down with a StartupException.
+     */
+    val isReady: Boolean get() = scope?.activeColorScheme != null
+
     val activeColorScheme: ColorScheme
         get() = requireNotNull(requireScope().activeColorScheme) { "ColorManager is not initialized" }
 
