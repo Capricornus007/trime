@@ -29,7 +29,7 @@ jobs:
         uses: actions/setup-java@v6
         with:
           distribution: "temurin"
-          java-version: 25
+          java-version: 27
           # will restore cache of dependencies and wrappers
           cache: 'gradle'
 
