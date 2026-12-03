@@ -121,6 +121,7 @@ class KeyView(
                         val actionBehavior = if (pressedIdx != -1 && pressedIdx != id) KeyBehavior.COMBO else behavior
                         key.getAction(actionBehavior)?.let { processKeyAction(it, actionBehavior) }
                     }
+
                     KeyBehavior.SWIPE_UP, KeyBehavior.SWIPE_DOWN, KeyBehavior.SWIPE_LEFT, KeyBehavior.SWIPE_RIGHT,
                     -> {
                         // trime-9key: a fast tap that drifts past the swipe
@@ -132,6 +133,7 @@ class KeyView(
                         val effective = if (key.getAction(behavior) != null) behavior else KeyBehavior.CLICK
                         action?.let { processKeyAction(it, effective) }
                     }
+
                     KeyBehavior.DOUBLE_CLICK, KeyBehavior.LAZY_DOUBLE_CLICK,
                     ->
                         key.getAction(behavior)?.let { processKeyAction(it, behavior) }

@@ -16,9 +16,9 @@ import com.osfans.trime.BuildConfig
 import com.osfans.trime.R
 import com.osfans.trime.ui.common.PaddingPreferenceFragment
 import com.osfans.trime.util.Const
+import com.osfans.trime.util.UpdateManager
 import com.osfans.trime.util.addCategory
 import com.osfans.trime.util.addPreference
-import com.osfans.trime.util.UpdateManager
 import com.osfans.trime.util.checkForUpdate
 import com.osfans.trime.util.formatDateTime
 

@@ -131,10 +131,9 @@ object UpdateManager {
     private const val KEY_AUTO_CHECK = "auto_check"
 
     /** Whether the launch-time check may prompt at all. */
-    fun isAutoCheckEnabled(context: Context): Boolean =
-        context
-            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getBoolean(KEY_AUTO_CHECK, true)
+    fun isAutoCheckEnabled(context: Context): Boolean = context
+        .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .getBoolean(KEY_AUTO_CHECK, true)
 
     fun setAutoCheckEnabled(context: Context, enabled: Boolean) {
         context
@@ -153,11 +152,10 @@ object UpdateManager {
             .apply()
     }
 
-    fun isSkipped(context: Context, commit: String): Boolean =
-        context
-            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY_SKIPPED_COMMIT, null)
-            ?.equals(commit, ignoreCase = true) == true
+    fun isSkipped(context: Context, commit: String): Boolean = context
+        .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .getString(KEY_SKIPPED_COMMIT, null)
+        ?.equals(commit, ignoreCase = true) == true
 }
 
 /**
