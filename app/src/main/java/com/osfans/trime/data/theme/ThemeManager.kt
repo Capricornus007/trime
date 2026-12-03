@@ -31,7 +31,7 @@ object ThemeManager {
 
     private lateinit var _activeTheme: Theme
 
-/**
+    /**
      * Whether an active theme has been resolved yet. The system can ask for
      * the input view before one exists (first launch, before Rime starts);
      * [activeTheme] would throw in that case.

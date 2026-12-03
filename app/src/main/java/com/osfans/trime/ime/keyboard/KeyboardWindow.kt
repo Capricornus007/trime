@@ -382,6 +382,11 @@ class KeyboardWindow(di: DI) :
     }
 
     override fun onStartInput(info: EditorInfo) {
+        // trime-9key: a new input session can't inherit a half-finished
+        // letter-pick from the previous one -- the process may have been
+        // killed mid-session, which would leave the flags, the engine's
+        // schema and the visible keyboard disagreeing.
+        T9CorrectionState.reset()
         val targetKeyboard =
             when (info.imeOptions and EditorInfo.IME_FLAG_FORCE_ASCII) {
                 EditorInfo.IME_FLAG_FORCE_ASCII -> ".ascii"
